@@ -1,0 +1,67 @@
+using GerenciadorDeTarefas.Data;
+using GerenciadorDeTarefas.Models;
+using GerenciadorDeTarefas.Repositories.Interfaces;
+using Microsoft.EntityFrameworkCore;
+
+namespace GerenciadorDeTarefas.Repositories;
+
+public class TarefasRepositoriesImpl : ITarefasRepositories
+{
+    private readonly TarefasContext _bancoDeDados;
+
+    public TarefasRepositoriesImpl(TarefasContext bancoDeDados)
+    {
+        _bancoDeDados = bancoDeDados;
+    }
+
+    public async Task<Tarefa> AdicionarTarefa(Tarefa tarefa, CancellationToken cancellationToken = default)
+    {
+        var entrada = _bancoDeDados.Tarefas.Add(tarefa);
+
+        try
+        {
+            await _bancoDeDados.SaveChangesAsync(cancellationToken);
+            return tarefa;
+        }
+        finally
+        {
+            entrada.State = EntityState.Detached;
+        }
+    }
+
+    public async Task<bool> AtualizarTarefa(Tarefa tarefa, CancellationToken cancellationToken = default)
+    {
+        var linhasAfetadas = await _bancoDeDados.Tarefas
+            .Where(item => item.Id == tarefa.Id)
+            .ExecuteUpdateAsync(campos => campos
+                .SetProperty(item => item.Titulo, tarefa.Titulo)
+                .SetProperty(item => item.Descricao, tarefa.Descricao)
+                .SetProperty(item => item.Status, tarefa.Status), cancellationToken);
+
+        return linhasAfetadas > 0;
+    }
+
+    public Task<Tarefa?> BuscarTarefaPorId(int id, CancellationToken cancellationToken = default)
+    {
+        return _bancoDeDados.Tarefas
+            .AsNoTracking()
+            .SingleOrDefaultAsync(tarefa => tarefa.Id == id, cancellationToken);
+    }
+
+    public async Task<bool> ExcluirTarefa(int id, CancellationToken cancellationToken = default)
+    {
+        var linhasAfetadas = await _bancoDeDados.Tarefas
+            .Where(tarefa => tarefa.Id == id)
+            .ExecuteDeleteAsync(cancellationToken);
+
+        return linhasAfetadas > 0;
+    }
+
+    public async Task<IReadOnlyList<Tarefa>> ListarTarefas(CancellationToken cancellationToken = default)
+    {
+        return await _bancoDeDados.Tarefas
+            .AsNoTracking()
+            .OrderBy(tarefa => tarefa.Id)
+            .ToListAsync(cancellationToken);
+    }
+}

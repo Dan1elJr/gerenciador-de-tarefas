@@ -1,11 +1,27 @@
+using GerenciadorDeTarefas.Data;
+using GerenciadorDeTarefas.Repositories;
+using GerenciadorDeTarefas.Repositories.Interfaces;
+using Microsoft.EntityFrameworkCore;
+
 // Cria construtor da aplicação
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 
+var connectionString = builder.Configuration.GetConnectionString("SQLite")
+    ?? throw new InvalidOperationException("Conexão SQLite não configurada.");
+
+builder.Services.AddDbContext<TarefasContext>(options => options.UseSqlite(connectionString));
+builder.Services.AddScoped<ITarefasRepositories, TarefasRepositoriesImpl>();
 
 //Monta a aplicação
 var app = builder.Build();
+
+await using (var escopo = app.Services.CreateAsyncScope())
+{
+    var contexto = escopo.ServiceProvider.GetRequiredService<TarefasContext>();
+    await contexto.Database.EnsureCreatedAsync();
+}
 
 //Configura o pipeline de requisições HTTP
 //app.UseHttpsRedirection();

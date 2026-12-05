@@ -117,16 +117,16 @@ Execute `DELETE /api/tarefas/{id}` e confira o `204 No Content`. Em seguida, con
 
 Pense no banco como uma planilha. A tabela `tarefa` guarda uma tarefa por linha, e cada coluna guarda uma informação. O `id` é o número que identifica a tarefa, mesmo quando duas tarefas têm o mesmo título.
 
-O diagrama mostra o modelo atual. Existe uma única entidade, `tarefa`, sem relacionamentos com outras tabelas. O `status` é um campo da própria tarefa.
+O diagrama mostra a entidade `Tarefa` e os tipos usados no código. O campo `Status` usa o enum `StatusTarefa`, com os valores `Pendente`, `EmAndamento` e `Concluida`. A entidade é gravada na tabela `tarefa`, sem relacionamentos com outras tabelas.
 
 ```mermaid
 erDiagram
-    tarefa {
-        INTEGER id PK
-        TEXT titulo
-        TEXT descricao
-        TEXT data_criacao
-        INTEGER status
+    Tarefa {
+        int Id PK
+        string Titulo
+        string Descricao
+        DateTime DataCriacao
+        StatusTarefa Status "enum"
     }
 ```
 
@@ -136,9 +136,26 @@ erDiagram
 | `titulo` | `titulo` | Nome curto da tarefa, com até 150 caracteres. |
 | `descricao` | `descricao` | Detalhes do que precisa ser feito, com até 500 caracteres. |
 | `data_criacao` | `dataCriacao` | Data e hora em UTC, definidas no cadastro. |
-| `status` | `status` | Situação da tarefa. O banco guarda `0`, `1` ou `2`, e a API exibe `Pendente`, `EmAndamento` ou `Concluida`, respectivamente. |
+| `status` | `status` | Valor do enum `StatusTarefa`. O SQLite guarda o número correspondente e a API usa o nome no JSON. `0` é `Pendente`, `1` é `EmAndamento` e `2` é `Concluida`. |
 
 ## Estrutura do projeto
+
+### Modelo das camadas da aplicação
+
+O diagrama mostra como uma requisição enviada pelo Swagger chega ao banco. Cada seta indica o próximo componente chamado.
+
+```mermaid
+flowchart TD
+    Cliente["Cliente HTTP, como o Swagger"] --> Controlador["ControladorDeTarefas · recebe a requisição"]
+    Controlador --> Servico["ServicosDeTarefas · valida os dados"]
+    Servico -->|IRepositorioDeTarefas| Repositorio["RepositorioDeTarefas · consulta e grava tarefas"]
+    Repositorio --> Contexto["TarefasContext · Entity Framework Core"]
+    Contexto --> Banco[("SQLite · tarefas.db")]
+```
+
+Por exemplo, em `PATCH /api/tarefas/1/status`, o controlador recebe o ID `1` e o novo status. O serviço valida esses dados e chama a operação definida na interface `IRepositorioDeTarefas`. O repositório usa `TarefasContext` para alterar o status no SQLite. O resultado volta pelo serviço, e o controlador responde `204 No Content` se a tarefa foi atualizada ou `404 Not Found` se ela não existe.
+
+### Pastas e arquivos
 
 | Pasta ou arquivo | Responsabilidade |
 | --- | --- |
@@ -159,7 +176,5 @@ erDiagram
 
 ## Melhorias futuras
 
-- Adicionar migrations do Entity Framework Core para aplicar mudanças no esquema do banco ao longo do desenvolvimento.
 - Criar testes para os serviços, para as rotas da API e para a gravação no SQLite.
-- Adicionar filtro por status e paginação na listagem de tarefas.
 - Incluir prazo e prioridade para facilitar a organização das tarefas.

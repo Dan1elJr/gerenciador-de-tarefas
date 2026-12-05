@@ -482,7 +482,7 @@ $RECYCLE.BIN/
 *.swp
 
 # Local SQLite database and sidecar files
-/tarefas.db
+*.db
 /tarefas.db-journal
 /tarefas.db-shm
 /tarefas.db-wal

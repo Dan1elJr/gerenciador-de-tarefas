@@ -6,8 +6,10 @@ D:\tcl-semp\GerenciadorDeTarefas\bin\Debug\net10.0\GerenciadorDeTarefas.deps.jso
 D:\tcl-semp\GerenciadorDeTarefas\bin\Debug\net10.0\GerenciadorDeTarefas.runtimeconfig.json
 D:\tcl-semp\GerenciadorDeTarefas\bin\Debug\net10.0\GerenciadorDeTarefas.dll
 D:\tcl-semp\GerenciadorDeTarefas\bin\Debug\net10.0\GerenciadorDeTarefas.pdb
-D:\tcl-semp\GerenciadorDeTarefas\bin\Debug\net10.0\Microsoft.AspNetCore.OpenApi.dll
 D:\tcl-semp\GerenciadorDeTarefas\bin\Debug\net10.0\Microsoft.OpenApi.dll
+D:\tcl-semp\GerenciadorDeTarefas\bin\Debug\net10.0\Swashbuckle.AspNetCore.Swagger.dll
+D:\tcl-semp\GerenciadorDeTarefas\bin\Debug\net10.0\Swashbuckle.AspNetCore.SwaggerGen.dll
+D:\tcl-semp\GerenciadorDeTarefas\bin\Debug\net10.0\Swashbuckle.AspNetCore.SwaggerUI.dll
 D:\tcl-semp\GerenciadorDeTarefas\obj\Debug\net10.0\GerenciadorDeTarefas.csproj.AssemblyReference.cache
 D:\tcl-semp\GerenciadorDeTarefas\obj\Debug\net10.0\rpswa.dswa.cache.json
 D:\tcl-semp\GerenciadorDeTarefas\obj\Debug\net10.0\GerenciadorDeTarefas.GeneratedMSBuildEditorConfig.editorconfig
@@ -16,6 +18,7 @@ D:\tcl-semp\GerenciadorDeTarefas\obj\Debug\net10.0\GerenciadorDeTarefas.Assembly
 D:\tcl-semp\GerenciadorDeTarefas\obj\Debug\net10.0\GerenciadorDeTarefas.csproj.CoreCompileInputs.cache
 D:\tcl-semp\GerenciadorDeTarefas\obj\Debug\net10.0\GerenciadorDeTarefas.MvcApplicationPartsAssemblyInfo.cs
 D:\tcl-semp\GerenciadorDeTarefas\obj\Debug\net10.0\GerenciadorDeTarefas.MvcApplicationPartsAssemblyInfo.cache
+D:\tcl-semp\GerenciadorDeTarefas\obj\Debug\net10.0\GerenciadorDeTarefas.sourcelink.json
 D:\tcl-semp\GerenciadorDeTarefas\obj\Debug\net10.0\rjimswa.dswa.cache.json
 D:\tcl-semp\GerenciadorDeTarefas\obj\Debug\net10.0\rjsmrazor.dswa.cache.json
 D:\tcl-semp\GerenciadorDeTarefas\obj\Debug\net10.0\rjsmcshtml.dswa.cache.json
@@ -31,3 +34,4 @@ D:\tcl-semp\GerenciadorDeTarefas\obj\Debug\net10.0\refint\GerenciadorDeTarefas.d
 D:\tcl-semp\GerenciadorDeTarefas\obj\Debug\net10.0\GerenciadorDeTarefas.pdb
 D:\tcl-semp\GerenciadorDeTarefas\obj\Debug\net10.0\GerenciadorDeTarefas.genruntimeconfig.cache
 D:\tcl-semp\GerenciadorDeTarefas\obj\Debug\net10.0\ref\GerenciadorDeTarefas.dll
+D:\tcl-semp\GerenciadorDeTarefas\bin\Debug\net10.0\Microsoft.AspNetCore.OpenApi.dll

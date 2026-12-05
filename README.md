@@ -146,7 +146,7 @@ O diagrama mostra como uma requisição enviada pelo Swagger chega ao banco. Cad
 
 ```mermaid
 flowchart TD
-    Cliente["Cliente HTTP, como o Swagger"] --> Controlador["ControladorDeTarefas · recebe a requisição"]
+    Cliente["Cliente HTTP"] --> Controlador["ControladorDeTarefas · recebe a requisição"]
     Controlador --> Servico["ServicosDeTarefas · valida os dados"]
     Servico -->|IRepositorioDeTarefas| Repositorio["RepositorioDeTarefas · consulta e grava tarefas"]
     Repositorio --> Contexto["TarefasContext · Entity Framework Core"]

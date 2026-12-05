@@ -10,6 +10,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 builder.Services.AddSwaggerGen();
 
+// Configura o banco de dados e os serviços
 var connectionString = builder.Configuration.GetConnectionString("SQLite")
     ?? throw new InvalidOperationException("Conexão SQLite não configurada.");
 

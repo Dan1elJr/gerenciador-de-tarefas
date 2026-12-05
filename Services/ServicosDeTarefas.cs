@@ -17,31 +17,29 @@ public class ServicosDeTarefas
     }
 
     public Task<Tarefa?> BuscarTarefaPorId(int id, CancellationToken cancellationToken = default){
-        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(id);
-        return _repositorioDeTarefas.BuscarTarefaPorId(id, cancellationToken);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(id); // Valida se o ID é negativo ou zero
+        return _repositorioDeTarefas.BuscarTarefaPorId(id, cancellationToken); // Chama o método do repositório para buscar a tarefa pelo ID
     }
 
     public Task<Tarefa> AdicionarTarefa(Tarefa tarefa, CancellationToken cancellationToken = default){
         ArgumentNullException.ThrowIfNull(tarefa);
 
-        var novaTarefa = new Tarefa
-        {
+        var novaTarefa = new Tarefa { // Cria uma nova instância de Tarefa com os dados fornecidos
             Titulo = tarefa.Titulo,
             Descricao = tarefa.Descricao
         };
 
-        Validator.ValidateObject(novaTarefa, new ValidationContext(novaTarefa), validateAllProperties: true);
+        Validator.ValidateObject(novaTarefa, new ValidationContext(novaTarefa), validateAllProperties: true); // Valida a nova tarefa usando Data Annotations
         return _repositorioDeTarefas.AdicionarTarefa(novaTarefa, cancellationToken);
     }
 
     public Task<bool> AtualizarTarefa(Tarefa tarefa, CancellationToken cancellationToken = default){
-        ArgumentNullException.ThrowIfNull(tarefa);
-        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(tarefa.Id);
+        ArgumentNullException.ThrowIfNull(tarefa); // Valida se a tarefa é nula
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(tarefa.Id); // Valida se o ID da tarefa é negativo ou zero
 
-        Validator.ValidateObject(tarefa, new ValidationContext(tarefa), validateAllProperties: true);
+        Validator.ValidateObject(tarefa, new ValidationContext(tarefa), validateAllProperties: true); // Valida a tarefa usando Data Annotations
 
-        if (!Enum.IsDefined(tarefa.Status))
-        {
+        if (!Enum.IsDefined(tarefa.Status)){
             throw new ValidationException("O status da tarefa é inválido.");
         }
 
@@ -49,13 +47,11 @@ public class ServicosDeTarefas
     }
 
     public Task<bool> AtualizarStatusTarefa(
-        Tarefa tarefa, CancellationToken cancellationToken = default)
-    {
-        ArgumentNullException.ThrowIfNull(tarefa);
-        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(tarefa.Id);
+        Tarefa tarefa, CancellationToken cancellationToken = default){
+        ArgumentNullException.ThrowIfNull(tarefa); // Valida se a tarefa é nula
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(tarefa.Id); // Valida se o ID da tarefa é negativo ou zero
 
-        if (!Enum.IsDefined(tarefa.Status))
-        {
+        if (!Enum.IsDefined(tarefa.Status)){
             throw new ValidationException("O status da tarefa é inválido.");
         }
 
@@ -63,7 +59,7 @@ public class ServicosDeTarefas
     }
 
     public Task<bool> ExcluirTarefa(int id, CancellationToken cancellationToken = default){
-        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(id);
-        return _repositorioDeTarefas.ExcluirTarefa(id, cancellationToken);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(id); // Valida se o ID da tarefa é negativo ou zero
+        return _repositorioDeTarefas.ExcluirTarefa(id, cancellationToken); 
     }
 }

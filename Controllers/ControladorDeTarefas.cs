@@ -39,20 +39,17 @@ public class ControladorDeTarefas : ControllerBase
     [HttpPut("{id:int}")]
     public async Task<IActionResult> AtualizarTarefa(
         [Range(1, int.MaxValue)] int id, [FromBody] Tarefa tarefa, CancellationToken cancellationToken){
-        if (tarefa.Id != 0 && tarefa.Id != id)
-        {
+        if (tarefa.Id != 0 && tarefa.Id != id){
             ModelState.AddModelError(nameof(Tarefa.Id), "O ID do corpo deve corresponder ao ID da rota.");
             return ValidationProblem(ModelState);
         }
 
         tarefa.Id = id;
-        try
-        {
+        try{ // Tenta atualizar a tarefa usando o serviço
             var atualizada = await _servicosDeTarefas.AtualizarTarefa(tarefa, cancellationToken);
             return atualizada ? NoContent() : NotFound();
         }
-        catch (ValidationException excecao)
-        {
+        catch (ValidationException excecao){ // Captura exceções de validação e adiciona ao ModelState
             ModelState.AddModelError(string.Empty, excecao.Message);
             return ValidationProblem(ModelState);
         }
@@ -62,12 +59,10 @@ public class ControladorDeTarefas : ControllerBase
     public async Task<IActionResult> AtualizarStatusTarefa(
         [Range(1, int.MaxValue)] int id,
         [FromBody] AtualizacaoStatusTarefa atualizacao,
-        CancellationToken cancellationToken)
-    {
+        CancellationToken cancellationToken){
         var tarefa = new Tarefa { Id = id, Status = atualizacao.Status };
 
-        try
-        {
+        try{ // Tenta atualizar o status da tarefa usando o serviço
             var atualizada = await _servicosDeTarefas.AtualizarStatusTarefa(tarefa, cancellationToken);
             return atualizada ? NoContent() : NotFound();
         }

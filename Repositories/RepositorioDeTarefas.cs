@@ -23,6 +23,7 @@ public class RepositorioDeTarefas : IRepositorioDeTarefas
     }
     public Task<Tarefa?> BuscarTarefaPorId(int id, CancellationToken cancellationToken = default)
     {
+        
         return _bancoDeDados.Tarefas
             .AsNoTracking()
             .SingleOrDefaultAsync(tarefa => tarefa.Id == id, cancellationToken);

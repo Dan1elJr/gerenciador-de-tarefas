@@ -17,6 +17,8 @@ public interface IRepositorioDeTarefas
     Task<bool> AtualizarTarefa(
         Tarefa tarefa, CancellationToken cancellationToken = default);
 
+    Task<bool> AtualizarStatusTarefa(
+        Tarefa tarefa, CancellationToken cancellationToken = default);
     Task<bool> ExcluirTarefa(
         int id, CancellationToken cancellationToken = default);
 }

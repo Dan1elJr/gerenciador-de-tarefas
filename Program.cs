@@ -8,6 +8,7 @@ using Microsoft.EntityFrameworkCore;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
+builder.Services.AddSwaggerGen();
 
 var connectionString = builder.Configuration.GetConnectionString("SQLite")
     ?? throw new InvalidOperationException("Conexão SQLite não configurada.");
@@ -27,6 +28,12 @@ await using (var escopo = app.Services.CreateAsyncScope())
 
 //Configura o pipeline de requisições HTTP
 //app.UseHttpsRedirection();
+
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI();
+}
 
 app.MapControllers();
 

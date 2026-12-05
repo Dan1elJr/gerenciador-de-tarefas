@@ -65,5 +65,25 @@ public class RepositorioDeTarefas : IRepositorioDeTarefas
         return linhasAfetadas > 0;
     }
 
+    public async Task<bool> AtualizarStatusTarefa(
+    Tarefa tarefa, CancellationToken cancellationToken = default){
+        
+    ArgumentNullException.ThrowIfNull(tarefa);
+    ArgumentOutOfRangeException.ThrowIfNegativeOrZero(tarefa.Id);
+
+    if (!Enum.IsDefined(tarefa.Status))
+    {
+        throw new ArgumentOutOfRangeException(
+            nameof(tarefa), tarefa.Status, "O status da tarefa é inválido.");
+    }
+
+    var linhasAfetadas = await _bancoDeDados.Tarefas
+        .Where(item => item.Id == tarefa.Id)
+        .ExecuteUpdateAsync(
+            campos => campos.SetProperty(item => item.Status, tarefa.Status),
+            cancellationToken);
+
+    return linhasAfetadas > 0;
+}
     
 }

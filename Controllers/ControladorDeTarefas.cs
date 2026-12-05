@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using GerenciadorDeTarefas.Models;
+using GerenciadorDeTarefas.Models.Enum;
 using GerenciadorDeTarefas.Services;
 using Microsoft.AspNetCore.Mvc;
 
@@ -57,10 +58,35 @@ public class ControladorDeTarefas : ControllerBase
         }
     }
 
+    [HttpPatch("{id:int}/status")]
+    public async Task<IActionResult> AtualizarStatusTarefa(
+        [Range(1, int.MaxValue)] int id,
+        [FromBody] AtualizacaoStatusTarefa atualizacao,
+        CancellationToken cancellationToken)
+    {
+        var tarefa = new Tarefa { Id = id, Status = atualizacao.Status };
+
+        try
+        {
+            var atualizada = await _servicosDeTarefas.AtualizarStatusTarefa(tarefa, cancellationToken);
+            return atualizada ? NoContent() : NotFound();
+        }
+        catch (ValidationException excecao)
+        {
+            ModelState.AddModelError(nameof(AtualizacaoStatusTarefa.Status), excecao.Message);
+            return ValidationProblem(ModelState);
+        }
+    }
+
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> ExcluirTarefa(
         [Range(1, int.MaxValue)] int id, CancellationToken cancellationToken){
         var excluida = await _servicosDeTarefas.ExcluirTarefa(id, cancellationToken);
         return excluida ? NoContent() : NotFound();
+    }
+
+    public sealed class AtualizacaoStatusTarefa
+    {
+        public required StatusTarefa Status { get; init; }
     }
 }

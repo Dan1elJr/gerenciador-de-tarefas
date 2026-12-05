@@ -48,6 +48,20 @@ public class ServicosDeTarefas
         return _repositorioDeTarefas.AtualizarTarefa(tarefa, cancellationToken);
     }
 
+    public Task<bool> AtualizarStatusTarefa(
+        Tarefa tarefa, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(tarefa);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(tarefa.Id);
+
+        if (!Enum.IsDefined(tarefa.Status))
+        {
+            throw new ValidationException("O status da tarefa é inválido.");
+        }
+
+        return _repositorioDeTarefas.AtualizarStatusTarefa(tarefa, cancellationToken);
+    }
+
     public Task<bool> ExcluirTarefa(int id, CancellationToken cancellationToken = default){
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(id);
         return _repositorioDeTarefas.ExcluirTarefa(id, cancellationToken);

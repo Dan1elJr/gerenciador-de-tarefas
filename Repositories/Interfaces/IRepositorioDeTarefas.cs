@@ -3,7 +3,7 @@ using GerenciadorDeTarefas.Models;
 
 namespace GerenciadorDeTarefas.Repositories.Interfaces;
 
-public interface ITarefasRepositories
+public interface IRepositorioDeTarefas
 {
  Task<IReadOnlyList<Tarefa>> ListarTarefas(
         CancellationToken cancellationToken = default);

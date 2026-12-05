@@ -12,7 +12,7 @@ var connectionString = builder.Configuration.GetConnectionString("SQLite")
     ?? throw new InvalidOperationException("Conexão SQLite não configurada.");
 
 builder.Services.AddDbContext<TarefasContext>(options => options.UseSqlite(connectionString));
-builder.Services.AddScoped<ITarefasRepositories, TarefasRepositoriesImpl>();
+builder.Services.AddScoped<IRepositorioDeTarefas, RepositorioDeTarefas>();
 
 //Monta a aplicação
 var app = builder.Build();

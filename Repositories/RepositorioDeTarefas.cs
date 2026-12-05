@@ -5,11 +5,11 @@ using Microsoft.EntityFrameworkCore;
 
 namespace GerenciadorDeTarefas.Repositories;
 
-public class TarefasRepositoriesImpl : ITarefasRepositories
+public class RepositorioDeTarefas : IRepositorioDeTarefas
 {
     private readonly TarefasContext _bancoDeDados;
 
-    public TarefasRepositoriesImpl(TarefasContext bancoDeDados)
+    public RepositorioDeTarefas(TarefasContext bancoDeDados)
     {
         _bancoDeDados = bancoDeDados;
     }

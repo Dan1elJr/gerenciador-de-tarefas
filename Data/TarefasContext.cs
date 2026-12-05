@@ -9,4 +9,12 @@ public class TarefasContext : DbContext {
     }
 
     public DbSet<Tarefa> Tarefas => Set<Tarefa>();
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder){
+        modelBuilder.Entity<Tarefa>()
+            .Property(tarefa => tarefa.DataCriacao)
+            .HasConversion(
+                data => data.Kind == DateTimeKind.Local ? data.ToUniversalTime() : data,
+                data => DateTime.SpecifyKind(data, DateTimeKind.Utc));
+    }
 }

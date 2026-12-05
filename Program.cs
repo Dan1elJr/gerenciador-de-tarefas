@@ -1,6 +1,7 @@
 using GerenciadorDeTarefas.Data;
 using GerenciadorDeTarefas.Repositories;
 using GerenciadorDeTarefas.Repositories.Interfaces;
+using GerenciadorDeTarefas.Services;
 using Microsoft.EntityFrameworkCore;
 
 // Cria construtor da aplicação
@@ -13,6 +14,7 @@ var connectionString = builder.Configuration.GetConnectionString("SQLite")
 
 builder.Services.AddDbContext<TarefasContext>(options => options.UseSqlite(connectionString));
 builder.Services.AddScoped<IRepositorioDeTarefas, RepositorioDeTarefas>();
+builder.Services.AddScoped<ServicosDeTarefas>();
 
 //Monta a aplicação
 var app = builder.Build();

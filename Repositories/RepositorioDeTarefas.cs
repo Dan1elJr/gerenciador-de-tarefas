@@ -14,6 +14,20 @@ public class RepositorioDeTarefas : IRepositorioDeTarefas
         _bancoDeDados = bancoDeDados;
     }
 
+        public async Task<IReadOnlyList<Tarefa>> ListarTarefas(CancellationToken cancellationToken = default)
+    {
+        return await _bancoDeDados.Tarefas
+            .AsNoTracking()
+            .OrderBy(tarefa => tarefa.Id)
+            .ToListAsync(cancellationToken);
+    }
+    public Task<Tarefa?> BuscarTarefaPorId(int id, CancellationToken cancellationToken = default)
+    {
+        return _bancoDeDados.Tarefas
+            .AsNoTracking()
+            .SingleOrDefaultAsync(tarefa => tarefa.Id == id, cancellationToken);
+    }
+
     public async Task<Tarefa> AdicionarTarefa(Tarefa tarefa, CancellationToken cancellationToken = default)
     {
         var entrada = _bancoDeDados.Tarefas.Add(tarefa);
@@ -41,12 +55,6 @@ public class RepositorioDeTarefas : IRepositorioDeTarefas
         return linhasAfetadas > 0;
     }
 
-    public Task<Tarefa?> BuscarTarefaPorId(int id, CancellationToken cancellationToken = default)
-    {
-        return _bancoDeDados.Tarefas
-            .AsNoTracking()
-            .SingleOrDefaultAsync(tarefa => tarefa.Id == id, cancellationToken);
-    }
 
     public async Task<bool> ExcluirTarefa(int id, CancellationToken cancellationToken = default)
     {
@@ -57,11 +65,5 @@ public class RepositorioDeTarefas : IRepositorioDeTarefas
         return linhasAfetadas > 0;
     }
 
-    public async Task<IReadOnlyList<Tarefa>> ListarTarefas(CancellationToken cancellationToken = default)
-    {
-        return await _bancoDeDados.Tarefas
-            .AsNoTracking()
-            .OrderBy(tarefa => tarefa.Id)
-            .ToListAsync(cancellationToken);
-    }
+    
 }
